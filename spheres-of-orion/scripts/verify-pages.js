@@ -18,7 +18,8 @@ for (const path of assets) {
 
 const manifest = JSON.parse(read('content/manifest.json'))
 const library = createContent(manifest)
-const revision = readFileSync('lore-revision.txt', 'utf8').trim()
+const revision = process.env.LORE_REVISION ?? readFileSync('lore-revision.txt', 'utf8').trim()
+assert.match(revision, /^[a-f0-9]{40}$/)
 assert.equal(library.getSourceRevision(), revision, 'Unexpected lore revision')
 assert.equal(manifest.source.mode, 'pinned')
 assert.equal(manifest.source.modified, false)

@@ -10,15 +10,18 @@ import { render } from './render.js'
 const doc = (path, text = 'Fixture') => ({ path, bytes: Buffer.from(text) })
 const manifest = files => JSON.parse(files.get('manifest.json'))
 
-test('local discovery preserves empty and nested folders, skips Obsidian settings', t => {
+test('local discovery preserves empty and nested folders, skips editor and workflow metadata', t => {
   const root = mkdtempSync(join(tmpdir(), 'orion-test-'))
   t.after(() => rmSync(root, { recursive: true, force: true }))
   mkdirSync(join(root, 'New', 'Empty'), { recursive: true })
   mkdirSync(join(root, 'New', '.obsidian'))
+  mkdirSync(join(root, '.github', 'workflows'), { recursive: true })
+  writeFileSync(join(root, '.github', 'metadata.md'), 'excluded')
   writeFileSync(join(root, 'New', '.obsidian', 'secret.md'), 'excluded')
   writeFileSync(join(root, 'Root.md'), 'Fixture')
   const files = exportContent({ entries: scanLocal(root) })
   const [folder, page] = manifest(files).navigation
+  assert.equal(manifest(files).navigation.length, 2)
   assert.deepEqual(folder.folder.children.map(n => n.title), ['Empty'])
   assert.equal(page.document.status, 'available')
   assert.equal(files.size, 2)

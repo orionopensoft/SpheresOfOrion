@@ -8,13 +8,18 @@ on:
   workflow_dispatch:
     inputs:
       publish:
-        description: Publish the verified main build to GitHub Pages
+        description: Publish main with the latest LoreOfOrion main revision
         required: true
         type: boolean
         default: false
 
 permissions:
   contents: read
+
+# Serialize complete releases so a slower build cannot overwrite newer lore.
+concurrency:
+  group: ${{ github.event_name == 'workflow_dispatch' && inputs.publish && github.ref == 'refs/heads/main' && 'pages-publish' || github.run_id }}
+  cancel-in-progress: false
 
 jobs:
   build:
@@ -29,12 +34,14 @@ jobs:
         with:
           path: SpheresOfOrion
           persist-credentials: false
-      - name: Read reviewed lore revision
+      - name: Pin public LoreOfOrion main for this run
         id: lore
         run: |
-          revision=$(cat lore-revision.txt)
+          revision=$(git ls-remote --exit-code https://github.com/orionopensoft/LoreOfOrion.git refs/heads/main | cut -f1)
           [[ "$revision" =~ ^[0-9a-f]{40}$ ]] || exit 1
           echo "revision=$revision" >> "$GITHUB_OUTPUT"
+          echo "LORE_REVISION=$revision" >> "$GITHUB_ENV"
+          echo "LoreOfOrion main: $revision" >> "$GITHUB_STEP_SUMMARY"
       - name: Check out public lore including the historical test fixture
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
@@ -62,9 +69,6 @@ jobs:
     needs: build
     runs-on: ubuntu-latest
     timeout-minutes: 15
-    concurrency:
-      group: github-pages
-      cancel-in-progress: false
     permissions:
       pages: write
       id-token: write

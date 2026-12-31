@@ -4,7 +4,7 @@ The first release is a public, read-only lore browser. Use Vite, vanilla JavaScr
 
 ## Publication and navigation
 
-- Include every folder in the LoreOfOrion source tree at every depth, including `Notes/`, unnumbered folders, newly added folders and empty folders visible to the source reader. Exclude only directories named `.obsidian` and their descendants.
+- Include every folder in the LoreOfOrion source tree at every depth, including `Notes/`, unnumbered folders, newly added folders and empty folders visible to the source reader. Exclude directories named `.obsidian` and the root `.github/` directory, including their descendants.
 - Treat Markdown under included folders and at the repository root as public reading material. Authors should keep private drafts outside this tree. A new folder needs no application configuration.
 - Show the generated category directory on the landing page. Sort numbered siblings numerically and omit the ordering prefix from display titles. Preserve unnumbered names.
 - When a document and folder share a stem, provide separate open and expand actions on one navigation entry. Keep each source identity distinct.

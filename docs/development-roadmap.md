@@ -1,6 +1,6 @@
 # Development roadmap
 
-Discovery, [initial requirements](requirements.md), the [content contract and export](content-contract.md), the Bootstrap shell, [reader integration](architecture.md), [Phase 5 acceptance](phase-5-acceptance.md) and local [release preparation](release.md) are complete. GitHub Pages will serve the project at `/SpheresOfOrion/`. Hosted verification and publication remain pending.
+Discovery, [initial requirements](requirements.md), the [content contract and export](content-contract.md), the Bootstrap shell, [reader integration](architecture.md), [Phase 5 acceptance](phase-5-acceptance.md) and local [release preparation](release.md) are complete. GitHub Pages will serve the project at `/SpheresOfOrion/`. See the release guide for automated publication from LoreOfOrion main.
 
 | Milestone | Primary owner | Completion evidence |
 | --- | --- | --- |
