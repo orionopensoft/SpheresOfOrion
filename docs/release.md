@@ -27,7 +27,7 @@ The build job checks out the public repositories side by side without persisting
 
 ## Updating content and recovery
 
-Every push to LoreOfOrion main runs the [notification workflow](https://github.com/orionopensoft/LoreOfOrion/actions/workflows/publish.yml). It runs without a checkout and requests the Pages workflow on SpheresOfOrion main with publication enabled. The sender requires a LoreOfOrion Actions repository secret named SPHERES_ACTIONS_TOKEN. Use a fine-grained token limited to SpheresOfOrion with Actions read and write. Renew it before expiry. Keep the value out of source files and logs.
+Every push to LoreOfOrion main runs the [notification workflow](https://github.com/orionopensoft/LoreOfOrion/actions/workflows/publish.yml). It runs without a checkout and requests the Pages workflow on SpheresOfOrion main with publication enabled. The sender requires a LoreOfOrion Actions repository secret named SPHERES_ACTION_TOKEN. Use a fine-grained token limited to SpheresOfOrion with Actions read and write. Renew it before expiry. Keep the value out of source files and logs.
 
 Each publishing run resolves the latest public main SHA once and checks out that exact commit. Runs serialize and rapid pushes can be combined. Check the receiving workflow for deployment success. The sender only confirms dispatch. The local pin and historical inventory fixture remain independent of hosted publication. All included Markdown, including Notes, is public. Root .github and Obsidian settings are excluded.
 
