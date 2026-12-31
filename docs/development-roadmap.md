@@ -1,6 +1,6 @@
 # Development roadmap
 
-Discovery and the [initial requirements](requirements.md) review are complete. The following implementation work remains planned.
+Discovery, [initial requirements](requirements.md), the [content contract and export](content-contract.md), the Bootstrap shell, [reader integration](architecture.md), [Phase 5 acceptance](phase-5-acceptance.md) and local [release preparation](release.md) are complete. GitHub Pages will serve the project at `/SpheresOfOrion/`. Hosted verification and publication remain pending.
 
 | Milestone | Primary owner | Completion evidence |
 | --- | --- | --- |
