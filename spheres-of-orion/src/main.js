@@ -25,7 +25,7 @@ function failure(error, retry) {
   const message = error instanceof ContentError ? error.message : 'Unable to load content. Check your connection.'
   const alert = element('div', 'alert alert-danger', message)
   alert.setAttribute('role', 'alert')
-  alert.append(button('btn-outline-danger btn-sm ms-2', 'Try again', retry))
+  alert.append(button('btn-outline-light btn-sm ms-2', 'Try again', retry))
   return alert
 }
 

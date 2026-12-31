@@ -1,6 +1,6 @@
 # Initial release requirements
 
-The first release is a public, read-only lore browser. Use Vite, vanilla JavaScript and default Bootstrap 5 styling. The [discovery inventory](content-discovery.md) describes the reviewed source. These requirements govern future revisions too.
+The first release is a public, read-only lore browser. Use Vite, vanilla JavaScript and Bootstrap 5's built-in dark mode throughout the application. The [discovery inventory](content-discovery.md) describes the reviewed source. These requirements govern future revisions too.
 
 ## Publication and navigation
 

@@ -63,7 +63,7 @@ export function buildTree(container, root) {
     if (node !== root && node.folder?.children.length) {
       const list = element('ul', 'list-unstyled border-start ms-2 ps-2')
       list.id = 'branch-' + controls.size
-      const toggle = button('btn-sm btn-outline-secondary border-0 p-2', '', () => entry.expand(list.hidden))
+      const toggle = button('btn-sm btn-outline-light border-0 p-2', '', () => entry.expand(list.hidden))
       toggle.setAttribute('aria-controls', list.id)
       entry.expand = expanded => {
         list.hidden = !expanded
@@ -117,7 +117,7 @@ function countDocuments(node) {
 
 export function directory(node) {
   const children = node.folder.children
-  if (!children.length) return element('p', 'alert alert-light border', 'This folder is empty.')
+  if (!children.length) return element('p', 'alert alert-secondary', 'This folder is empty.')
   const panel = element('section', 'mt-3')
   const total = children.reduce((sum, child) => sum + countDocuments(child), 0)
   const summary = node.document ? 'In this folder' : total + (total === 1 ? ' document' : ' documents')
@@ -125,12 +125,12 @@ export function directory(node) {
   const list = element('div', 'list-group')
   for (const child of children) {
     const row = link(child, 'list-group-item list-group-item-action d-flex align-items-center gap-3 p-3', '')
-    const symbol = element('span', 'text-primary bg-primary-subtle p-2 rounded d-flex')
+    const symbol = element('span', 'text-primary-emphasis bg-primary-subtle p-2 rounded d-flex')
     symbol.append(icon(child.folder ? 'folder' : 'page', 24))
     row.append(symbol, element('span', 'text-start text-break fw-medium me-auto', child.title))
     if (child.folder) {
       const count = countDocuments(child)
-      const badge = element('span', 'badge text-bg-light border rounded-pill', count)
+      const badge = element('span', 'badge bg-body-tertiary text-body border rounded-pill', count)
       badge.append(element('span', 'visually-hidden', ' documents'))
       row.append(badge)
     }
